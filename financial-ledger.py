@@ -3181,7 +3181,8 @@ def calendar_entry_html(row):
 
 def calendar_today_colors():
     appearance = selected_appearance()
-    fill = (appearance.get('team') or {}).get('accent')
+    team = appearance.get('team') or {}
+    fill = team.get('logo_background') if appearance.get('slug') in ('track-red-bull', 'track-ferrari') else team.get('accent')
     if not fill:
         fill = '#237DE1' if appearance.get('slug') != 'classic' else '#D9EBFF'
     # Choose black or white by actual contrast, including future team accents.
